@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Vendors - NeedNear</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="app-navbar">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="index.html">🌟 NeedNear</a>
+                </div>
+                <div class="user-info">
+                    <span class="anonymous-badge">🕶️ Browsing Anonymously</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>Filter Vendors</h3>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>Categories</h4>
+                    <div class="category-filters" id="categoryFilters">
+                        <label class="filter-option">
+                            <input type="checkbox" value="all" checked>
+                            <span>All Categories</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="vegetables" data-category="vegetables">
+                            <span>🥬 Vegetables</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="fruits" data-category="fruits">
+                            <span>🍎 Fruits</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="grocery" data-category="grocery">
+                            <span>🛒 Grocery</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="dairy" data-category="dairy">
+                            <span>🥛 Dairy Products</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="street-food" data-category="street-food">
+                            <span>🍜 Street Food</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="bakery" data-category="bakery">
+                            <span>🥖 Bakery</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Distance</h4>
+                    <div class="distance-filter">
+                        <input type="range" id="distanceRange" min="100" max="5000" value="2000" step="100">
+                        <span id="distanceValue">2.0 km</span>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Rating</h4>
+                    <select id="ratingFilter" class="filter-select">
+                        <option value="0">All Ratings</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="3">3+ Stars</option>
+                        <option value="2">2+ Stars</option>
+                    </select>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Availability</h4>
+                    <label class="filter-option">
+                        <input type="checkbox" id="openNow">
+                        <span>Open Now</span>
+                    </label>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="applyFilters">Apply Filters</button>
+            </aside>
+
+            <main class="content-area">
+                <div class="search-header">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products or vendors...">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="map">📍 Map View</button>
+                        <button class="view-btn" data-view="list">📋 List View</button>
+                    </div>
+                </div>
+
+                <div class="map-container" id="mapView">
+                    <div class="map-placeholder">
+                        <p>🗺️ Interactive Map</p>
+                        <small>Vendors near your location will appear here</small>
+                    </div>
+                </div>
+
+                <div class="vendors-list" id="listView" style="display: none;">
+                    <div class="vendors-header">
+                        <h3>Nearby Vendors (<span id="vendorCount">0</span>)</h3>
+                        <select id="sortBy" class="filter-select">
+                            <option value="distance">Sort by Distance</option>
+                            <option value="rating">Sort by Rating</option>
+                            <option value="reviews">Sort by Reviews</option>
+                        </select>
+                    </div>
+                    <div id="vendorsList" class="vendors-grid">
+                        <!-- Vendors will be dynamically loaded here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Vendor Detail Modal -->
+    <div id="vendorModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="vendorDetails">
+                <!-- Vendor details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Pre-Order Modal -->
+    <div id="preOrderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="preOrderForm">
+                <!-- Pre-order form will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/user.js"></script>
+</body>
+</html>

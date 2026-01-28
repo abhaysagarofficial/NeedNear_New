@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - NeedNear</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="app-navbar">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="index.html">🌟 NeedNear</a>
+                </div>
+                <div class="vendor-info">
+                    <span class="vendor-badge">🛒 Vendor Mode</span>
+                    <button class="btn-small" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>Dashboard</h3>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-section="overview">
+                        <span class="nav-icon">📊</span>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="profile">
+                        <span class="nav-icon">👤</span>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="location">
+                        <span class="nav-icon">📍</span>
+                        <span>Location</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="products">
+                        <span class="nav-icon">📦</span>
+                        <span>Products</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="orders">
+                        <span class="nav-icon">🛍️</span>
+                        <span>Pre-Orders</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="reviews">
+                        <span class="nav-icon">⭐</span>
+                        <span>Reviews</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="analytics">
+                        <span class="nav-icon">📈</span>
+                        <span>Analytics</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="content-area">
+                <!-- Overview Section -->
+                <section id="overview" class="dashboard-section active">
+                    <h2>Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3 id="viewsCount">0</h3>
+                                <p>Profile Views Today</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🛍️</div>
+                            <div class="stat-info">
+                                <h3 id="ordersCount">0</h3>
+                                <p>Active Pre-Orders</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-info">
+                                <h3 id="ratingAvg">0.0</h3>
+                                <p>Average Rating</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h3 id="revenueToday">₹0</h3>
+                                <p>Revenue Today</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="showSection('location')">
+                                📍 Update Location
+                            </button>
+                            <button class="action-btn" onclick="showSection('products')">
+                                ➕ Add Product
+                            </button>
+                            <button class="action-btn" onclick="showSection('orders')">
+                                📋 View Orders
+                            </button>
+                            <button class="action-btn" id="toggleAvailability">
+                                🔴 Go Offline
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div id="activityList" class="activity-list">
+                            <!-- Activity items will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile" class="dashboard-section">
+                    <h2>My Profile</h2>
+                    <div class="profile-form">
+                        <div class="form-section">
+                            <h3>Business Information</h3>
+                            <div class="form-group">
+                                <label for="vendorCategory">Category</label>
+                                <select id="vendorCategory" class="form-control">
+                                    <option value="">Select Category</option>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="grocery">Grocery</option>
+                                    <option value="dairy">Dairy Products</option>
+                                    <option value="street-food">Street Food</option>
+                                    <option value="bakery">Bakery</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vendorDescription">Description</label>
+                                <textarea id="vendorDescription" class="form-control" rows="4" placeholder="Tell customers about your business..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactNumber">Contact Number (Optional)</label>
+                                <input type="tel" id="contactNumber" class="form-control" placeholder="+91 XXXXX XXXXX">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Operating Hours</h3>
+                            <div class="form-group">
+                                <label for="openTime">Opening Time</label>
+                                <input type="time" id="openTime" class="form-control" value="08:00">
+                            </div>
+                            <div class="form-group">
+                                <label for="closeTime">Closing Time</label>
+                                <input type="time" id="closeTime" class="form-control" value="20:00">
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" id="saveProfile">Save Profile</button>
+                    </div>
+                </section>
+
+                <!-- Location Section -->
+                <section id="location" class="dashboard-section">
+                    <h2>Update Location</h2>
+                    <div class="location-controls">
+                        <div class="status-indicator">
+                            <span class="status-dot online"></span>
+                            <span>Online & Visible to Customers</span>
+                        </div>
+                        <button class="btn btn-primary" id="updateLocation">📍 Update My Location</button>
+                        <button class="btn btn-secondary" id="useCurrentLocation">🎯 Use Current Location</button>
+                    </div>
+                    <div class="location-map">
+                        <div class="map-placeholder">
+                            <p>🗺️ Your Current Location</p>
+                            <div id="currentLocation">
+                                <p>Latitude: <span id="lat">--</span></p>
+                                <p>Longitude: <span id="lng">--</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="location-info">
+                        <p><strong>Note:</strong> Your exact location is shown to customers. Update it as you move to help customers find you easily.</p>
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section id="products" class="dashboard-section">
+                    <h2>My Products</h2>
+                    <button class="btn btn-primary mb-3" id="addProductBtn">➕ Add New Product</button>
+                    
+                    <div id="productsList" class="products-grid">
+                        <!-- Products will be loaded here -->
+                    </div>
+
+                    <!-- Add Product Form (Hidden by default) -->
+                    <div id="addProductForm" class="form-card" style="display: none;">
+                        <h3>Add New Product</h3>
+                        <div class="form-group">
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" class="form-control" placeholder="e.g., Fresh Tomatoes">
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Price (₹)</label>
+                            <input type="number" id="productPrice" class="form-control" placeholder="e.g., 40">
+                        </div>
+                        <div class="form-group">
+                            <label for="productUnit">Unit</label>
+                            <select id="productUnit" class="form-control">
+                                <option value="kg">per kg</option>
+                                <option value="piece">per piece</option>
+                                <option value="dozen">per dozen</option>
+                                <option value="litre">per litre</option>
+                                <option value="packet">per packet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productStock">Stock Available</label>
+                            <input type="number" id="productStock" class="form-control" placeholder="e.g., 50">
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" id="saveProduct">Save Product</button>
+                            <button class="btn btn-secondary" id="cancelProduct">Cancel</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pre-Orders Section -->
+                <section id="orders" class="dashboard-section">
+                    <h2>Pre-Orders</h2>
+                    <div class="orders-filter">
+                        <button class="filter-btn active" data-status="all">All</button>
+                        <button class="filter-btn" data-status="pending">Pending</button>
+                        <button class="filter-btn" data-status="accepted">Accepted</button>
+                        <button class="filter-btn" data-status="completed">Completed</button>
+                    </div>
+                    <div id="ordersList" class="orders-list">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Reviews Section -->
+                <section id="reviews" class="dashboard-section">
+                    <h2>Customer Reviews</h2>
+                    <div class="reviews-summary">
+                        <div class="rating-overview">
+                            <div class="rating-score">
+                                <h1 id="overallRating">4.5</h1>
+                                <div class="stars" id="overallStars">⭐⭐⭐⭐⭐</div>
+                                <p><span id="totalReviews">0</span> reviews</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="reviewsList" class="reviews-list">
+                        <!-- Reviews will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics" class="dashboard-section">
+                    <h2>Analytics</h2>
+                    <div class="analytics-grid">
+                        <div class="chart-card">
+                            <h3>Weekly Views</h3>
+                            <div class="chart-placeholder">
+                                <p>📊 Chart visualization</p>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Revenue Trend</h3>
+                            <div class="chart-placeholder">
+                                <p>📈 Chart visualization</p>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Popular Products</h3>
+                            <div id="popularProducts" class="list-placeholder">
+                                <p>Top selling products will appear here</p>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Customer Demographics</h3>
+                            <div class="chart-placeholder">
+                                <p>🥧 Chart visualization</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/seller.js"></script>
+</body>
+</html>
